@@ -5,12 +5,15 @@ import taskRoutes from './routes/taskRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 import themeRoutes from './routes/themeRoutes.js';
 import loggedUserRoutes from './routes/loggedUserRoutes.js';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-mongoose.connect('mongodb+srv://sanjeevvanisri2000:Zy0cXCkOee4mnFqv@cluster0.bwavqrh.mongodb.net/Task_Management_DB?retryWrites=true&w=majority', {
+mongoose.connect(process.env.MONGODB_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 })
